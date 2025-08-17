@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ravi Kiran - Portfolio</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #667eea, #764ba2);
+      --card-bg: white;
+      --text-color: #333;
+    }
+
+    body.dark {
+      --bg-gradient: linear-gradient(135deg, #1a1a1a, #333);
+      --card-bg: #2a2a2a;
+      --text-color: #f0f0f0;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: var(--text-color);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Sticky Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      text-align: center;
+      color: white;
+      display: flex;
+      justify-content: space-evenly;
+      padding: 20px;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+      min-height: 120px;
+      animation: fadeInDown 1s ease;
+    }
+    .header img {
+     height: 20rem;
+     width: 20rem;
+     border-radius: 10rem;
+    }
+
+    .welcome-text {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 5px 0;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .toggle-btn {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 6px 20px rgba(0,0,0,0.2);
+      margin-bottom: 20px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.8s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+      box-shadow: 0px 10px 25px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 18px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.4s ease;
+    }
+
+    .btn:hover {
+      background: linear-gradient(90deg, #764ba2, #667eea);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+    }
+
+    /* Skill Bars */
+    .skill {
+      margin: 12px 0;
+    }
+
+    .skill-name {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .skill-bar {
+      width: 100%;
+      background: #ddd;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .skill-progress {
+      height: 10px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      width: 0%;
+      transition: width 2s ease;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .welcome-text {
+        font-size: 22px;
+      }
+      .btn {
+        padding: 8px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="profile-picture">
+      <img src="images\ravi.jpg" alt="">
+    </div>
+    <div class="details">
+    <button class="toggle-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+    <p class="welcome-text">✨ Welcome to Ravi's Portfolio ✨</p>
+    <h1>Ravi Kiran</h1>
+    <p>Data Analyst Enthusiast | Aspiring Software Developer</p>
+    <a href="SOFTWARE RESUME.pdf" download class="btn">📄 Download CV</a>
+  </div>
+  </div>
+
+  <div class="container">
+
+    <!-- EDUCATION -->
+    <div class="card">
+      <h2>👨‍🎓 Education</h2>
+      <ul>
+        <li><strong>B.Tech in Computer Science:</strong> Lovely Professional University (2020 – 2024) | CGPA: 7.21</li>
+        <li><strong>Senior Secondary (12th):</strong> GD Mission High School (2019–2020) | 87.2%</li>
+        <li><strong>Higher Secondary (10th):</strong> St John’s School (2017–2018) | 91%</li>
+      </ul>
+    </div>
+
+    <!-- CAREER -->
+    <div class="card">
+      <h2>💼 Training & Career</h2>
+      <ul>
+        <li><strong>Summer Internship:</strong> GeeksforGeeks (May–Nov 2022) – 60 hours of DSA training.</li>
+        <li><strong>Hackathons:</strong> Active participant in LPU hackathons, Code-a-thon medalist.</li>
+      </ul>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="card">
+      <h2>📂 Projects</h2>
+      <ul>
+        <li><strong>Chatting App (Jan–Feb 2023):</strong> Built using React.js, HTML, CSS, JS, and C++.</li>
+        <li><strong>DSA Project (Jun–Jul 2022):</strong> Tic-Tac-Toe game in C++ (GeeksforGeeks training).</li>
+      </ul>
+    </div>
+
+    <!-- CERTIFICATIONS -->
+    <div class="card">
+      <h2>🎓 Certifications</h2>
+      <ul>
+        <li>Tableau | Coursera | Mar 2023</li>
+        <li>R Programming | Coursera | Feb 2023</li>
+        <li>Java Programming | Great Learning | Dec 2022</li>
+        <li>DSA Self-Paced | GeeksforGeeks | Jul 2022</li>
+        <li>8+ Additional Coursera Certifications</li>
+      </ul>
+    </div>
+
+    <!-- SKILLS WITH ANIMATED BARS -->
+    <div class="card">
+      <h2>⚡ Technical Skills</h2>
+      <div class="skill">
+        <p class="skill-name">Java</p>
+        <div class="skill-bar"><div class="skill-progress" data-progress="85%"></div></div>
+      </div>
+      <div class="skill">
+        <p class="skill-name">Python</p>
+        <div class="skill-bar"><div class="skill-progress" data-progress="75%"></div></div>
+      </div>
+      <div class="skill">
+        <p class="skill-name">C++</p>
+        <div class="skill-bar"><div class="skill-progress" data-progress="70%"></div></div>
+      </div>
+      <div class="skill">
+        <p class="skill-name">React.js</p>
+        <div class="skill-bar"><div class="skill-progress" data-progress="65%"></div></div>
+      </div>
+      <div class="skill">
+        <p class="skill-name">SQL</p>
+        <div class="skill-bar"><div class="skill-progress" data-progress="80%"></div></div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="card">
+      <h2>📞 Contact</h2>
+      <p><strong>Phone:</strong> +91 8651607608</p>
+      <p><strong>Email:</strong> rkr393092@gmail.com</p>
+      <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/ravi-kiran-35a7171ba/" target="_blank">linkedin.com/in/ravi-kiran</a></p>
+      <p><strong>GitHub:</strong> github.com/Ravi28092000</p>
+      <p><strong>Location:</strong> Vaishali, Bihar</p>
+    </div>
+
+    <a href="index.html" class="btn">🔒 Logout</a>
+  </div>
+
+  <!-- Scroll + Skills Animation + Dark Mode -->
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const skills = document.querySelectorAll('.skill-progress');
+
+    function revealOnScroll() {
+      const triggerBottom = window.innerHeight * 0.9;
+      cards.forEach(card => {
+        const cardTop = card.getBoundingClientRect().top;
+        if (cardTop < triggerBottom) {
+          card.classList.add('show');
+        }
+      });
+      skills.forEach(bar => {
+        const barTop = bar.getBoundingClientRect().top;
+        if (barTop < triggerBottom) {
+          bar.style.width = bar.getAttribute('data-progress');
+        }
+      });
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+  </script>
+</body>
+</html>
+
